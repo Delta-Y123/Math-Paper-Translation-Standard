@@ -1,0 +1,161 @@
+% !TeX program = xelatex
+% 通用数学论文翻译模板：这里仅有排版示范。
+% 复制到独立翻译项目，替换所有占位内容。
+% 若原文公式编号位于右侧，删去 leqno 选项。
+\documentclass[leqno]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{tikz}
+\usepackage{mathtools}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usetikzlibrary{arrows.meta,intersections}
+\graphicspath{{./}}
+\geometry{a4paper,margin=1in}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\title{论文中文标题 (占位)}
+\author{Author Name \and Coauthor Name}
+\date{}
+
+% 默认按节共享编号；实际编号须与原文一致。
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{conjecture}[theorem]{猜想}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\renewcommand{\proofname}{证明}
+
+% 通用符号宏及算子；按新论文的定义增删。
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\BB}{\mathbb{B}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+摘要占位. 这里仅用于展示摘要环境.
+\end{abstract}
+
+\section{一级标题示范}
+
+设 \(a,b\in\RR\). 这是一段行内数学、\emph{斜体强调}和中文标点的排版示范\footnote{译者注：此处仅展示脚注的形式.}. 简短说明 (占位，译者注) 可以放在行内.
+
+独立公式示范：
+\[
+  (a+b)^2=a^2+2ab+b^2.
+\]
+需要沿用原编号时可以这样写：
+\begin{equation}\tag{1}\label{eq:demo}
+  u\coloneqq a+b.
+\end{equation}
+式 \eqref{eq:demo} 展示交叉引用. 多行公式示范：
+\[
+\begin{aligned}
+  (u+v)-v &= u+v-v\\
+           &= u.
+\end{aligned}
+\]
+
+\subsection{二级标题示范}
+\subsubsection{三级标题示范}
+\begin{enumerate}[label=(\alph*)]
+  \item 第一项占位.
+  \item 第二项占位.
+\end{enumerate}
+
+\begin{definition}\label{def:demo}
+定义内容占位.
+\end{definition}
+
+\begin{lemma}\label{lem:demo}
+引理内容占位.
+\end{lemma}
+
+\begin{proposition}\label{prop:demo}
+命题内容占位.
+\end{proposition}
+
+\begin{theorem}[\textup{[1]}]\label{thm:demo}
+定理内容占位.
+\end{theorem}
+
+\begin{proof}
+证明过程占位. 可引用引理 \ref{lem:demo}、命题 \ref{prop:demo} 与式 \eqref{eq:demo}.
+\end{proof}
+
+\begin{corollary}\label{cor:demo}
+推论内容占位.
+\end{corollary}
+
+\begin{conjecture}\label{conj:demo}
+猜想内容占位.
+\end{conjecture}
+
+\begin{example}\label{ex:demo}
+例子内容占位.
+\end{example}
+
+\begin{remark}\label{rem:demo}
+注释内容占位.
+\end{remark}
+
+% 可选：原文采用同行标题时，仅在需要的范围内移植以下分组。
+\begingroup
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex\@minus -.2ex}{-.5em}{\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-2.5ex\@plus -1ex\@minus -.2ex}{-.5em}{\normalfont\normalsize\itshape}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\let\customRemarkStyle\th@remark
+\renewcommand{\th@remark}{\customRemarkStyle\thm@headfont{\bfseries}}
+\makeatother
+
+\subsection[同行标题示范]{同行标题示范.}
+此处正文与标题同行.
+\subsubsection[同行三级标题示范]{同行三级标题示范.}
+此处正文同样接排.
+\endgroup
+
+% 跨独立环境的长证明可在前段结束前局部使用
+% \renewcommand{\qedsymbol}{}，最终段保留证毕框。
+
+\textbf{致谢.} 致谢内容占位.
+
+% 以下完全虚构的书目字段仅示范排版，正式稿必须清除并按原文替换。
+\begin{thebibliography}{99}
+\bibitem{placeholder-article}
+\textsc{A. Author} -- ``Article Title'', \emph{Journal Name}, \textbf{Volume} (Year), p.~xx--yy.
+
+\bibitem{placeholder-book}
+\rule{2.5em}{0.4pt}, \emph{Book Title}, Series, Publisher, Year.
+\end{thebibliography}
+
+% 可选作者资料区（所有字段均为占位）。
+\bigskip
+\begingroup
+\small
+\noindent\rule{3cm}{0.4pt}\par\medskip
+\noindent\hangindent=1.5em\hangafter=1
+\textsc{Author Name}, Institution, Country\enspace \(\bullet\)\enspace
+\emph{E-mail} : \texttt{author@example.invalid}\par\smallskip
+\noindent\hangindent=1.5em\hangafter=1
+\textsc{Coauthor Name}, Institution, Country\\
+\emph{E-mail} : \texttt{coauthor@example.invalid}\par
+\endgroup
+
+\end{document}
